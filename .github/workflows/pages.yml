@@ -1,0 +1,64 @@
+name: Deploy to GitHub Pages
+
+# Baut die Angular-App (ere-wise2627-rechenzentren) und veröffentlicht sie über GitHub Pages.
+# Läuft parallel zur GitLab-CI-Pipeline (.gitlab-ci.yml) und setzt voraus, dass unter
+# Settings > Pages als Quelle "GitHub Actions" ausgewählt ist.
+#
+# Hinweis: Passe "branches" an, falls der Standard-Branch dieses Repos nicht "main" heißt.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ere-wise2627-rechenzentren
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      - name: GitHub Pages konfigurieren
+        uses: actions/configure-pages@v5
+
+      - name: Node.js einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ere-wise2627-rechenzentren/package-lock.json
+
+      - name: Abhängigkeiten installieren
+        run: npm ci
+
+      - name: Angular-App bauen
+        # GitHub Pages liefert ein Projekt-Repo unter https://<owner>.github.io/<repo>/ aus,
+        # --base-href muss deshalb auf den Repo-Namen passen.
+        run: npx ng build --configuration production --base-href "/${{ github.event.repository.name }}/"
+
+      - name: Pages-Artefakt hochladen
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ere-wise2627-rechenzentren/dist/ere-wise2627-rechenzentren/browser
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Auf GitHub Pages veröffentlichen
+        id: deployment
+        uses: actions/deploy-pages@v5

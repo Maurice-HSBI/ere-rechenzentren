@@ -1,0 +1,21 @@
+<mat-stepper
+  orientation="vertical"
+  [linear]="true"
+  class="decision-matrix-stepper"
+  [class.decision-matrix-stepper--collapsed]="eingeklappt()"
+  (click)="onStepHeaderInteraction($event)"
+  (keydown.enter)="onStepHeaderInteraction($event)"
+  (keydown.space)="onStepHeaderInteraction($event)"
+>
+  <mat-step [stepControl]="aussereEinflussbedingungen.formGroup" label="Äußere Einflussbedingungen">
+    <app-aussere-einflussbedingungen #aussereEinflussbedingungen />
+    <app-kategorie-aktionen [kategorie]="aussereEinflussbedingungen" (weiter)="onKategorieAbgeschlossen()" />
+  </mat-step>
+</mat-stepper>
+
+@if (gesamtergebnis(); as ergebnis) {
+  <section class="decision-matrix-ergebnis">
+    <h2>Ausgewertete Werte</h2>
+    <pre>{{ ergebnis | json }}</pre>
+  </section>
+}

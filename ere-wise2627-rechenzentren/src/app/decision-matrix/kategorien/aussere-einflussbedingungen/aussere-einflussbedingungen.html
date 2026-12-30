@@ -1,0 +1,69 @@
+<form [formGroup]="formGroup" class="abteil-form">
+  <div class="abteil-form__field">
+    <span class="abteil-form__label">Bestandsanlage oder Neubau?</span>
+    <mat-radio-group formControlName="bestandOderNeubau" class="abteil-form__radio-group">
+      <mat-radio-button value="Bestand">Bestand</mat-radio-button>
+      <mat-radio-button value="Neubau">Neubau</mat-radio-button>
+    </mat-radio-group>
+    @if (formGroup.controls.bestandOderNeubau.invalid && formGroup.controls.bestandOderNeubau.touched) {
+      <mat-error>Bitte Bestandsanlage oder Neubau auswählen.</mat-error>
+    }
+  </div>
+
+  <mat-form-field appearance="outline" class="abteil-form__field">
+    <mat-label>Geplante Inbetriebnahme in Kalenderjahr</mat-label>
+    <input matInput type="number" formControlName="inbetriebnahmeJahr" />
+    @if (formGroup.controls.inbetriebnahmeJahr.hasError('required')) {
+      <mat-error>Bitte das geplante Jahr der Inbetriebnahme angeben.</mat-error>
+    } @else if (formGroup.controls.inbetriebnahmeJahr.invalid) {
+      <mat-error>Bitte ein gültiges Jahr angeben.</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="abteil-form__field">
+    <mat-label>Leistung der Anlage in MW</mat-label>
+    <input matInput type="number" step="0.1" formControlName="leistungMw" />
+    @if (formGroup.controls.leistungMw.hasError('required')) {
+      <mat-error>Bitte die Leistung der Anlage angeben.</mat-error>
+    } @else if (formGroup.controls.leistungMw.invalid) {
+      <mat-error>Die Leistung muss größer als 0 MW sein.</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="abteil-form__field">
+    <mat-label>Profil geplante und Ist Leistung</mat-label>
+    <mat-select formControlName="leistungsprofil">
+      <mat-option value="gleichbleibend">gleichbleibend</mat-option>
+      <mat-option value="saisonal schwankend">saisonal schwankend</mat-option>
+    </mat-select>
+    @if (formGroup.controls.leistungsprofil.invalid) {
+      <mat-error>Bitte ein Leistungsprofil auswählen.</mat-error>
+    }
+  </mat-form-field>
+
+  <div class="abteil-form__field">
+    <mat-checkbox formControlName="pvVorhanden">Photovoltaikanlage für Wärmepumpe vorhanden</mat-checkbox>
+  </div>
+  <mat-form-field appearance="outline" class="abteil-form__field abteil-form__field--indented">
+    <mat-label>Zur Verfügung gestellte Leistung in MW</mat-label>
+    <input matInput type="number" step="0.1" formControlName="pvLeistungMw" />
+    @if (formGroup.controls.pvLeistungMw.hasError('required')) {
+      <mat-error>Bitte die zur Verfügung gestellte PV-Leistung angeben.</mat-error>
+    } @else if (formGroup.controls.pvLeistungMw.invalid) {
+      <mat-error>Die Leistung muss größer als 0 MW sein.</mat-error>
+    }
+  </mat-form-field>
+
+  <div class="abteil-form__field">
+    <mat-checkbox formControlName="windradVorhanden">Windrad für Wärmepumpe vorhanden</mat-checkbox>
+  </div>
+  <mat-form-field appearance="outline" class="abteil-form__field abteil-form__field--indented">
+    <mat-label>Zur Verfügung gestellte Leistung in MW</mat-label>
+    <input matInput type="number" step="0.1" formControlName="windradLeistungMw" />
+    @if (formGroup.controls.windradLeistungMw.hasError('required')) {
+      <mat-error>Bitte die zur Verfügung gestellte Windrad-Leistung angeben.</mat-error>
+    } @else if (formGroup.controls.windradLeistungMw.invalid) {
+      <mat-error>Die Leistung muss größer als 0 MW sein.</mat-error>
+    }
+  </mat-form-field>
+</form>

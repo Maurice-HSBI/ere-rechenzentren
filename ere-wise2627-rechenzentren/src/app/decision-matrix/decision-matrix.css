@@ -1,0 +1,25 @@
+.decision-matrix-stepper {
+  max-width: 640px;
+  margin: 0 auto;
+  background: transparent;
+}
+
+/* Blendet den Inhalt des aktiven Steps aus, wenn auf dessen Header geklickt wurde (siehe
+   onStepHeaderInteraction in decision-matrix.ts). Der Stepper selbst bleibt dabei unverändert
+   "ausgewählt" - nur die Darstellung wird eingeklappt. */
+:host ::ng-deep .decision-matrix-stepper--collapsed .mat-vertical-content-container {
+  display: none;
+}
+
+.decision-matrix-ergebnis {
+  max-width: 640px;
+  margin: 1.5rem auto 0;
+  padding: 1rem;
+  border-radius: 4px;
+  background: var(--mat-sys-surface-container);
+}
+
+.decision-matrix-ergebnis pre {
+  overflow-x: auto;
+  font-size: 0.8125rem;
+}

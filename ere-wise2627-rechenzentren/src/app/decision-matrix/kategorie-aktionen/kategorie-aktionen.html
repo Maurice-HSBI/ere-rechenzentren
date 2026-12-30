@@ -1,0 +1,19 @@
+<div class="kategorie-aktionen" (mouseenter)="onHover()">
+  <button
+    mat-flat-button
+    color="primary"
+    type="button"
+    class="kategorie-aktionen__next-button"
+    [class.kategorie-aktionen__next-button--disabled]="kategorie().formGroup.invalid"
+    [attr.aria-disabled]="kategorie().formGroup.invalid"
+    (click)="onKlick()"
+  >
+    Weiter
+    <svg class="kategorie-aktionen__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+      <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" fill="currentColor" />
+    </svg>
+  </button>
+  @if (kategorie().formGroup.invalid && kategorie().formGroup.touched) {
+    <span class="kategorie-aktionen__hint">Bitte alle Pflichtfelder gültig ausfüllen, um fortzufahren.</span>
+  }
+</div>

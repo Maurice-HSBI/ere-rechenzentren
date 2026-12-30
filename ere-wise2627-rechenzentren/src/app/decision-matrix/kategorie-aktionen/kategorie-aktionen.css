@@ -1,0 +1,22 @@
+.kategorie-aktionen {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.kategorie-aktionen__next-button--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.kategorie-aktionen__hint {
+  color: var(--mat-sys-error);
+  font: var(--mat-sys-body-small);
+}
+
+.kategorie-aktionen__icon {
+  margin-left: 0.5rem;
+  vertical-align: middle;
+}
