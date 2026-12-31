@@ -1,0 +1,26 @@
+<form [formGroup]="formGroup" class="abteil-form">
+    <div class="abteil-form__field">
+    <mat-form-field appearance="outline" class="abteil-form__field">
+        <mat-label>Senkenauswahl</mat-label>
+        <mat-select formControlName="senke">
+        <mat-option value="Fernwärmenetze">Fernwärmenetze</mat-option>
+        <mat-option value="Nahwärmenetze">Nahwärmenetze</mat-option>
+        <mat-option value="Absorptionskühlung">Absorptionskühlung</mat-option>
+        <mat-option value="Adsorptionskühlung">Adsorptionskühlung</mat-option>
+        <mat-option value="Wärmesenke  kleiner als 50°C">Wärmesenke  kleiner als 50°C</mat-option>
+        </mat-select>
+        @if (formGroup.controls.senke.invalid) {
+        <mat-error>Bitte eine Senke auswählen.</mat-error>
+        }
+    </mat-form-field>
+    </div>
+     <div class="abteil-form__field">
+    <mat-form-field appearance="outline" class="abteil-form__field">
+        <mat-label>Temperaturbedarf</mat-label>
+        <input matInput type="number" formControlName="temperaturbedarf">
+        @if (formGroup.controls.temperaturbedarf.invalid) {
+        <mat-error>Fehler bei Temperatur.</mat-error>
+        }
+    </mat-form-field>
+    </div>
+</form>

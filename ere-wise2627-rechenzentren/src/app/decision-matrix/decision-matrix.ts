@@ -4,6 +4,7 @@ import { MatStepperModule } from '@angular/material/stepper';
 import { KategorieAktionen } from './kategorie-aktionen/kategorie-aktionen';
 import { KategorieFormular } from './kategorie-formular';
 import { AussereEinflussbedingungen } from './kategorien/aussere-einflussbedingungen/aussere-einflussbedingungen';
+import { AuswahlSenke } from './kategorien/auswahl-senke/auswahl-senke';
 
 /**
  * Master der Entscheidungsmatrix: rendert jede Kategorie ("Abteil"/Excel-Tab) als eigenen
@@ -12,7 +13,7 @@ import { AussereEinflussbedingungen } from './kategorien/aussere-einflussbedingu
  * wertet deren Formularwerte zu einem Gesamtergebnis aus.
  */
 @Component({
-  imports: [MatStepperModule, KategorieAktionen, AussereEinflussbedingungen, JsonPipe],
+  imports: [MatStepperModule, KategorieAktionen, AussereEinflussbedingungen, AuswahlSenke, JsonPipe],
   selector: 'app-decision-matrix',
   styleUrl: './decision-matrix.css',
   templateUrl: './decision-matrix.html',

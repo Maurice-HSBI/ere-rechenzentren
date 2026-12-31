@@ -1,4 +1,4 @@
-<mat-stepper
+<mat-stepper #stepper
   orientation="vertical"
   [linear]="true"
   class="decision-matrix-stepper"
@@ -9,7 +9,11 @@
 >
   <mat-step [stepControl]="aussereEinflussbedingungen.formGroup" label="Äußere Einflussbedingungen">
     <app-aussere-einflussbedingungen #aussereEinflussbedingungen />
-    <app-kategorie-aktionen [kategorie]="aussereEinflussbedingungen" (weiter)="onKategorieAbgeschlossen()" />
+    <app-kategorie-aktionen [kategorie]="aussereEinflussbedingungen" (weiter)="stepper.next()" />
+  </mat-step>
+    <mat-step [stepControl]="auswahlSenke.formGroup" label="Auswahl Senke">
+    <app-auswahl-senke #auswahlSenke />
+    <app-kategorie-aktionen [kategorie]="auswahlSenke" (weiter)="onKategorieAbgeschlossen()" />
   </mat-step>
 </mat-stepper>
 
